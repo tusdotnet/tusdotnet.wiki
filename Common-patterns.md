@@ -89,6 +89,8 @@ app.MapTus("/files", async httpContext =>
 });
 ```
 
+> :information_source: The upload size limit (`MaxAllowedUploadSizeInBytes` / `MaxAllowedUploadSizeInBytesLong`) is evaluated on every request and is not stored with the upload. When the configuration is built per request, make sure the same limit is returned for the upload on every request. To reject a specific request, use `OnAuthorizeAsync` or `OnBeforeWriteAsync`.
+
 ## Running logic when an upload completes
 
 Use `OnFileCompleteAsync` to react when the last chunk of a file has been received. This is the right place to kick off post-processing, move the file, or notify another service.
